@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Bibliothèque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-text">
+            <span>Bibliothèque professionnelle</span>
+            <h1>Une interface claire pour piloter vos prêts et réservations</h1>
+            <p>Gestion moderne, navigation intuitive et contrôle instantané de votre catalogue.</p>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=80" alt="Photo professionnelle de bibliothèque">
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Barre latérale / Navigation -->
+        <aside class="sidebar">
+            <h2>Ma Bibliothèque</h2>
+            <nav>
+                <button class="nav-btn active" onclick="switchTab('books')">📚 Livres</button>
+                <button class="nav-btn" onclick="switchTab('members')">👥 Membres</button>
+                <button class="nav-btn" onclick="switchTab('loans')">🔄 Emprunts & Retours</button>
+            </nav>
+        </aside>
+
+        <!-- Contenu Principal -->
+        <main class="main-content">
+            <!-- Section Livres -->
+            <section id="books-tab" class="tab-content active">
+                <div class="header-action">
+                    <h3>Catalogue des Livres</h3>
+                    <input type="text" id="search-book" placeholder="Rechercher un livre..." oninput="renderBooks()">
+                </div>
+                
+                <form id="book-form" onsubmit="addBook(event)">
+                    <input type="hidden" id="book-id">
+                    <input type="text" id="book-title" placeholder="Titre du livre" required>
+                    <input type="text" id="book-author" placeholder="Auteur" required>
+                    <input type="text" id="book-isbn" placeholder="Code ISBN" required>
+                    <select id="book-category" required>
+                        <option value="">-- Choisir une catégorie --</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-fiction">Non-fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Histoire">Histoire</option>
+                        <option value="Enfant">Enfant</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                    <button type="submit" id="book-submit-btn">Ajouter le livre</button>
+                    <button type="button" id="cancel-book-edit" class="btn-cancel" onclick="cancelBookEdit()" hidden>Annuler</button>
+                </form>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Auteur</th>
+                            <th>Catégorie</th>
+                            <th>ISBN</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="books-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Membres -->
+            <section id="members-tab" class="tab-content">
+                <h3>Gestion des Membres</h3>
+                <form id="member-form" onsubmit="addMember(event)">
+                    <input type="hidden" id="member-id">
+                    <input type="text" id="member-name" placeholder="Nom complet" required>
+                    <input type="email" id="member-email" placeholder="Adresse Email" required>
+                    <button type="submit" id="member-submit-btn">Inscrire le membre</button>
+                    <button type="button" id="cancel-member-edit" class="btn-cancel" onclick="cancelMemberEdit()" hidden>Annuler</button>
+                </form>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="members-list"></tbody>
+                </table>
+            </section>
+
+            <!-- Section Emprunts -->
+            <section id="loans-tab" class="tab-content">
+                <h3>Enregistrer un Emprunt / Retour</h3>
+                <div class="loan-management">
+                    <form id="loan-form" onsubmit="processLoan(event)">
+                        <select id="loan-book-select" required>
+                            <option value="">-- Choisir un livre disponible --</option>
+                        </select>
+                        <select id="loan-member-select" required>
+                            <option value="">-- Choisir le membre --</option>
+                        </select>
+                        <button type="submit" class="btn-loan">Valider l'emprunt</button>
+                    </form>
+                </div>
+
+                <h3>Emprunts en cours</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Livre</th>
+                            <th>Emprunteur</th>
+                            <th>Date d'emprunt</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loans-list"></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
